@@ -1,0 +1,25 @@
+[
+  { "file": "White_crop_1.webp",        "name": "White Crop Top I",        "item_type": "top",    "price": 899  },
+  { "file": "White_crop_2.jpg",         "name": "White Crop Top II",       "item_type": "top",    "price": 949  },
+  { "file": "White_crop_3.webp",        "name": "White Crop Top III",      "item_type": "top",    "price": 999  },
+
+  { "file": "Blue_Bodycon_1.webp",      "name": "Blue Bodycon Dress I",    "item_type": "dress",  "price": 1699 },
+  { "file": "Blue_Bodycon_2.webp",      "name": "Blue Bodycon Dress II",   "item_type": "dress",  "price": 1799 },
+  { "file": "Blue_Bodycon_3.webp",      "name": "Blue Bodycon Dress III",  "item_type": "dress",  "price": 1899 },
+
+  { "file": "Pastel_Green_Pant_1.webp", "name": "Pastel Green Pants",      "item_type": "bottom", "price": 1599 },
+
+  { "file": "Pastel_Green_Bag_1.webp",  "name": "Pastel Green Bag I",      "item_type": "bag",    "price": 1299 },
+  { "file": "Pastel_Green_Bag_2.webp",  "name": "Pastel Green Bag II",     "item_type": "bag",    "price": 1349 },
+  { "file": "Pastel_Green_Bag_3.webp",  "name": "Pastel Green Bag III",    "item_type": "bag",    "price": 1399 },
+
+  { "file": "White_shoe_1.webp",        "name": "White Sneakers I",        "item_type": "shoes",  "price": 2499 },
+  { "file": "White_shoe_2.webp",        "name": "White Sneakers II",       "item_type": "shoes",  "price": 2599 },
+  { "file": "White_shoe_3.webp",        "name": "White Sneakers III",      "item_type": "shoes",  "price": 2699 },
+
+  { "file": "Brown_Heels_1.webp",       "name": "Brown Heels I",           "item_type": "shoes",  "price": 2199 },
+  { "file": "Brown_Heels_2.webp",       "name": "Brown Heels II",          "item_type": "shoes",  "price": 2299 },
+  { "file": "Brown_Heels_3.webp",       "name": "Brown Heels III",         "item_type": "shoes",  "price": 2399 },
+  { "file": "Brown_Heels_4.webp",       "name": "Brown Heels IV",          "item_type": "shoes",  "price": 2499 },
+  { "file": "Brown_Heels_5.webp",       "name": "Brown Heels V",           "item_type": "shoes",  "price": 2599 }
+]
