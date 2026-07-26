@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    allowedHosts: ["unmanned-doornail-rejoicing.ngrok-free.dev"],
     proxy: {
       "/api": {
         target: "http://localhost:8000",
@@ -14,5 +15,8 @@ export default defineConfig({
         rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },
+  },
+  preview: {
+    allowedHosts: ["unmanned-doornail-rejoicing.ngrok-free.dev"],
   },
 });

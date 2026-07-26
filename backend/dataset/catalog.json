@@ -1,25 +1,296 @@
 [
-  { "file": "White_crop_1.webp",        "name": "White Crop Top I",        "item_type": "top",    "price": 899  },
-  { "file": "White_crop_2.jpg",         "name": "White Crop Top II",       "item_type": "top",    "price": 949  },
-  { "file": "White_crop_3.webp",        "name": "White Crop Top III",      "item_type": "top",    "price": 999  },
-
-  { "file": "Blue_Bodycon_1.webp",      "name": "Blue Bodycon Dress I",    "item_type": "dress",  "price": 1699 },
-  { "file": "Blue_Bodycon_2.webp",      "name": "Blue Bodycon Dress II",   "item_type": "dress",  "price": 1799 },
-  { "file": "Blue_Bodycon_3.webp",      "name": "Blue Bodycon Dress III",  "item_type": "dress",  "price": 1899 },
-
-  { "file": "Pastel_Green_Pant_1.webp", "name": "Pastel Green Pants",      "item_type": "bottom", "price": 1599 },
-
-  { "file": "Pastel_Green_Bag_1.webp",  "name": "Pastel Green Bag I",      "item_type": "bag",    "price": 1299 },
-  { "file": "Pastel_Green_Bag_2.webp",  "name": "Pastel Green Bag II",     "item_type": "bag",    "price": 1349 },
-  { "file": "Pastel_Green_Bag_3.webp",  "name": "Pastel Green Bag III",    "item_type": "bag",    "price": 1399 },
-
-  { "file": "White_shoe_1.webp",        "name": "White Sneakers I",        "item_type": "shoes",  "price": 2499 },
-  { "file": "White_shoe_2.webp",        "name": "White Sneakers II",       "item_type": "shoes",  "price": 2599 },
-  { "file": "White_shoe_3.webp",        "name": "White Sneakers III",      "item_type": "shoes",  "price": 2699 },
-
-  { "file": "Brown_Heels_1.webp",       "name": "Brown Heels I",           "item_type": "shoes",  "price": 2199 },
-  { "file": "Brown_Heels_2.webp",       "name": "Brown Heels II",          "item_type": "shoes",  "price": 2299 },
-  { "file": "Brown_Heels_3.webp",       "name": "Brown Heels III",         "item_type": "shoes",  "price": 2399 },
-  { "file": "Brown_Heels_4.webp",       "name": "Brown Heels IV",          "item_type": "shoes",  "price": 2499 },
-  { "file": "Brown_Heels_5.webp",       "name": "Brown Heels V",           "item_type": "shoes",  "price": 2599 }
+  {
+    "file": "White_crop_1.webp",
+    "name": "White Crop Top I",
+    "item_type": "top",
+    "vibe": "korean minimalist",
+    "price": 899
+  },
+  {
+    "file": "White_crop_2.jpg",
+    "name": "White Crop Top II",
+    "item_type": "top",
+    "vibe": "korean minimalist",
+    "price": 949
+  },
+  {
+    "file": "White_crop_3.webp",
+    "name": "White Crop Top III",
+    "item_type": "top",
+    "vibe": "korean minimalist",
+    "price": 999
+  },
+  {
+    "file": "Blue_Bodycon_1.webp",
+    "name": "Blue Bodycon Dress I",
+    "item_type": "dress",
+    "vibe": "old money style",
+    "price": 1699
+  },
+  {
+    "file": "Blue_Bodycon_2.webp",
+    "name": "Blue Bodycon Dress II",
+    "item_type": "dress",
+    "vibe": "old money style",
+    "price": 1799
+  },
+  {
+    "file": "Blue_Bodycon_3.webp",
+    "name": "Blue Bodycon Dress III",
+    "item_type": "dress",
+    "vibe": "old money style",
+    "price": 1899
+  },
+  {
+    "file": "Pastel_Green_Pant_1.webp",
+    "name": "Pastel Green Pants",
+    "item_type": "bottom",
+    "vibe": "korean minimalist",
+    "price": 1599
+  },
+  {
+    "file": "Pastel_Green_Bag_1.webp",
+    "name": "Pastel Green Bag I",
+    "item_type": "bag",
+    "vibe": "korean minimalist",
+    "price": 1299
+  },
+  {
+    "file": "Pastel_Green_Bag_2.webp",
+    "name": "Pastel Green Bag II",
+    "item_type": "bag",
+    "vibe": "korean minimalist",
+    "price": 1349
+  },
+  {
+    "file": "Pastel_Green_Bag_3.webp",
+    "name": "Pastel Green Bag III",
+    "item_type": "bag",
+    "vibe": "korean minimalist",
+    "price": 1399
+  },
+  {
+    "file": "White_shoe_1.webp",
+    "name": "White Sneakers I",
+    "item_type": "shoes",
+    "vibe": "streetwear",
+    "price": 2499
+  },
+  {
+    "file": "White_shoe_2.webp",
+    "name": "White Sneakers II",
+    "item_type": "shoes",
+    "vibe": "streetwear",
+    "price": 2599
+  },
+  {
+    "file": "White_shoe_3.webp",
+    "name": "White Sneakers III",
+    "item_type": "shoes",
+    "vibe": "streetwear",
+    "price": 2699
+  },
+  {
+    "file": "Brown_Heels_1.webp",
+    "name": "Brown Heels I",
+    "item_type": "shoes",
+    "vibe": "old money style",
+    "price": 2199
+  },
+  {
+    "file": "Brown_Heels_2.webp",
+    "name": "Brown Heels II",
+    "item_type": "shoes",
+    "vibe": "old money style",
+    "price": 2299
+  },
+  {
+    "file": "Brown_Heels_3.webp",
+    "name": "Brown Heels III",
+    "item_type": "shoes",
+    "vibe": "old money style",
+    "price": 2399
+  },
+  {
+    "file": "Brown_Heels_4.webp",
+    "name": "Brown Heels IV",
+    "item_type": "shoes",
+    "vibe": "old money style",
+    "price": 2499
+  },
+  {
+    "file": "Brown_Heels_5.webp",
+    "name": "Brown Heels V",
+    "item_type": "shoes",
+    "vibe": "old money style",
+    "price": 2599
+  },
+  {
+    "file": "Baggy_1.jpg",
+    "name": "Baggy Cargo Jeans I",
+    "item_type": "bottom",
+    "vibe": "streetwear",
+    "price": 2199
+  },
+  {
+    "file": "Baggy_2.jpg",
+    "name": "Baggy Cargo Jeans II",
+    "item_type": "bottom",
+    "vibe": "streetwear",
+    "price": 2299
+  },
+  {
+    "file": "Baggy_3.jpg",
+    "name": "Baggy Cargo Jeans III",
+    "item_type": "bottom",
+    "vibe": "streetwear",
+    "price": 2399
+  },
+  {
+    "file": "Baggy_4.jpg",
+    "name": "Baggy Cargo Jeans IV",
+    "item_type": "bottom",
+    "vibe": "streetwear",
+    "price": 2499
+  },
+  {
+    "file": "Green_Full_Sleeve.jpg",
+    "name": "Green Full Sleeve Top I",
+    "item_type": "top",
+    "vibe": "casual chic",
+    "price": 1299
+  },
+  {
+    "file": "Green_Full_Sleeve_2.jpg",
+    "name": "Green Full Sleeve Top II",
+    "item_type": "top",
+    "vibe": "casual chic",
+    "price": 1349
+  },
+  {
+    "file": "Green_Full_Sleeve_3.jpg",
+    "name": "Green Full Sleeve Top III",
+    "item_type": "top",
+    "vibe": "casual chic",
+    "price": 1399
+  },
+  {
+    "file": "Green_Full_Sleeve_4.jpg",
+    "name": "Green Full Sleeve Top IV",
+    "item_type": "top",
+    "vibe": "casual chic",
+    "price": 1449
+  },
+  {
+    "file": "Grey_Cap.webp",
+    "name": "Grey Cap I",
+    "item_type": "accessory",
+    "vibe": "streetwear",
+    "price": 499
+  },
+  {
+    "file": "Grey_Cap_2.jpg",
+    "name": "Grey Cap II",
+    "item_type": "accessory",
+    "vibe": "streetwear",
+    "price": 549
+  },
+  {
+    "file": "Grey_hoodie_1.jpg",
+    "name": "Grey Hoodie I",
+    "item_type": "top",
+    "vibe": "athleisure",
+    "price": 1799
+  },
+  {
+    "file": "Grey_Hoodie_2.jpg",
+    "name": "Grey Hoodie II",
+    "item_type": "top",
+    "vibe": "athleisure",
+    "price": 1849
+  },
+  {
+    "file": "Grey_Hoodie_3.jpg",
+    "name": "Grey Hoodie III",
+    "item_type": "top",
+    "vibe": "athleisure",
+    "price": 1899
+  },
+  {
+    "file": "Jean_blue_1.jpg",
+    "name": "Blue Denim Jeans I",
+    "item_type": "bottom",
+    "vibe": "denim on denim",
+    "price": 1999
+  },
+  {
+    "file": "Jean_blue_2.jpg",
+    "name": "Blue Denim Jeans II",
+    "item_type": "bottom",
+    "vibe": "denim on denim",
+    "price": 2049
+  },
+  {
+    "file": "Jean_shirt_1.jpg",
+    "name": "Denim Shirt I",
+    "item_type": "top",
+    "vibe": "denim on denim",
+    "price": 1699
+  },
+  {
+    "file": "Jean_shirt_2.jpg",
+    "name": "Denim Shirt II",
+    "item_type": "top",
+    "vibe": "denim on denim",
+    "price": 1749
+  },
+  {
+    "file": "Jean_shirt_3.jpg",
+    "name": "Denim Shirt III",
+    "item_type": "top",
+    "vibe": "denim on denim",
+    "price": 1799
+  },
+  {
+    "file": "Shorts_1.jpg",
+    "name": "Casual Shorts I",
+    "item_type": "bottom",
+    "vibe": "athleisure",
+    "price": 899
+  },
+  {
+    "file": "Shorts_2.jpg",
+    "name": "Casual Shorts II",
+    "item_type": "bottom",
+    "vibe": "athleisure",
+    "price": 949
+  },
+  {
+    "file": "Shorts_3.jpg",
+    "name": "Casual Shorts III",
+    "item_type": "bottom",
+    "vibe": "athleisure",
+    "price": 999
+  },
+  {
+    "file": "Sweatshirt_1.jpg",
+    "name": "Sweatshirt I",
+    "item_type": "top",
+    "vibe": "athleisure",
+    "price": 1599
+  },
+  {
+    "file": "Sweatshirt_2.avif",
+    "name": "Sweatshirt II",
+    "item_type": "top",
+    "vibe": "athleisure",
+    "price": 1649
+  },
+  {
+    "file": "Sweatshirt_3.avif",
+    "name": "Sweatshirt III",
+    "item_type": "top",
+    "vibe": "athleisure",
+    "price": 1699
+  }
 ]

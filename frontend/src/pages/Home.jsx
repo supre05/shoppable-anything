@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../api/client.js";
 import { useUserStore } from "../state/userStore.jsx";
 import ProductCard from "../components/ProductCard.jsx";
+import RecommendedFeed from "../components/RecommendedFeed.jsx";
 
 /**
  * Step 0 — App Open / Home.
@@ -54,13 +55,16 @@ export default function Home() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState(null);
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
   const { setSearchResults, setDetections, ensureUser } = useUserStore();
 
   useEffect(() => {
     api.getProducts().then(setProducts).finally(() => setLoading(false));
-    ensureUser();
+    ensureUser().then((current) => {
+      if (current) setCurrentUserId(current.id);
+    });
   }, []);
 
   const collections = useMemo(() => {
@@ -116,6 +120,9 @@ export default function Home() {
           onChange={handleFileUpload}
         />
       </div>
+
+      {/* PageRank recommendation feed — driven by the tag graph, not CLIP similarity */}
+      <RecommendedFeed userId={currentUserId} />
 
       {/* Collections */}
       {loading ? (

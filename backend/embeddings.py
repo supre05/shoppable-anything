@@ -21,7 +21,7 @@ from functools import lru_cache
 
 _MODEL = None
 
-ITEM_TYPE_LABELS = ["top", "bottom", "dress", "bag", "shoes"]
+ITEM_TYPE_LABELS = ["top", "bottom", "dress", "bag", "shoes", "accessory"]
 
 
 def get_model():

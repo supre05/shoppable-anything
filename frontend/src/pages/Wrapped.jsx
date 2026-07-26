@@ -1,14 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import html2canvas from "html2canvas";
 import { useUserStore } from "../state/userStore.jsx";
 import { api } from "../api/client.js";
 import StyleCircleGraph from "../components/StyleCircleGraph.jsx";
 import ThresholdProgress from "../components/ThresholdProgress.jsx";
+import DonutChart from "../components/DonutChart.jsx";
 
 /**
- * Step 9 — Myntra Wrapped, redesigned as a Spotify-Wrapped-style recap:
- * a stack of bold, full-bleed gradient "story" cards with oversized numbers,
- * a style-personality reveal, category breakdown, top creator, and the
- * relational Style Circle graph. OR-gate unlock is unchanged.
+ * Step 9 — Myntra Wrapped, Spotify-Wrapped-style recap: a stack of bold,
+ * full-bleed gradient "story" cards with oversized numbers, a style-DNA
+ * donut, percentile-rank badges, a real vector-space "style drift" reveal,
+ * a graph-derived Influence Rank (PageRank over the global tag network),
+ * top creator, and the relational Style Circle graph. OR-gate unlock
+ * unchanged.
  */
 
 const CATEGORY_LABEL = {
@@ -28,11 +32,22 @@ function StatTile({ value, label }) {
   );
 }
 
+function RankBadge({ pct, label }) {
+  // pct = percentile, 100 is best. Only show if there's something to brag about.
+  if (pct === null || pct === undefined) return null;
+  return (
+    <div className="rounded-2xl bg-white/15 backdrop-blur p-3 text-center">
+      <p className="text-xl font-extrabold leading-none">Top {Math.max(1, 100 - pct)}%</p>
+      <p className="text-[10px] text-white/75 mt-1 uppercase tracking-wide">{label}</p>
+    </div>
+  );
+}
+
 export default function Wrapped() {
   const { ensureUser } = useUserStore();
   const [data, setData] = useState(null);
-  const [shareOptIn, setShareOptIn] = useState(false);
-  const [shared, setShared] = useState(false);
+  const [shareStatus, setShareStatus] = useState("idle"); // idle | rendering | shared | downloaded | error
+  const cardRef = useRef(null);
 
   useEffect(() => {
     (async () => {
@@ -43,6 +58,51 @@ export default function Wrapped() {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  async function handleShare() {
+    if (!cardRef.current) return;
+    setShareStatus("rendering");
+    try {
+      const canvas = await html2canvas(cardRef.current, {
+        useCORS: true,
+        backgroundColor: null,
+        scale: 2, // sharp on high-DPI phone screens
+      });
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      const file = new File([blob], "myntra-wrapped.png", { type: "image/png" });
+
+      // Native share sheet — this is what makes Instagram/WhatsApp/etc.
+      // show up as share targets, same as sharing any other photo.
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "My Myntra Wrapped",
+          text: "Check out my style year in review 👗✨",
+        });
+        setShareStatus("shared");
+        return;
+      }
+
+      // Desktop / unsupported browsers: fall back to a plain download so
+      // the user can still manually attach it anywhere.
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "myntra-wrapped.png";
+      a.click();
+      URL.revokeObjectURL(url);
+      setShareStatus("downloaded");
+    } catch (err) {
+      // AbortError just means the user closed the native share sheet —
+      // not a real failure.
+      if (err?.name === "AbortError") {
+        setShareStatus("idle");
+        return;
+      }
+      console.error("Wrapped share failed:", err);
+      setShareStatus("error");
+    }
+  }
 
   if (!data) return <p className="p-4 text-sm text-myntra-gray">Loading your Wrapped…</p>;
 
@@ -61,7 +121,13 @@ export default function Wrapped() {
   }
 
   const memberSince = data.first_activity ? String(data.first_activity).slice(0, 10) : null;
-  const maxCat = Math.max(1, ...(data.top_categories || []).map((c) => c.cnt));
+  const donutData = (data.top_categories || []).map((c) => ({
+    ...c,
+    item_type: CATEGORY_LABEL[c.item_type] || c.item_type,
+  }));
+  const drift = data.style_drift;
+  const influence = data.influence;
+  const activeMonth = data.most_active_month;
 
   return (
     <div className="pb-8">
@@ -79,6 +145,15 @@ export default function Wrapped() {
           <StatTile value={data.unique_creators_tagged} label="Creators tagged" />
           <StatTile value={data.verifications_received_count} label="Times you inspired someone" />
         </div>
+
+        {/* Percentile rank badges — only render the ones worth bragging about */}
+        <div className="grid grid-cols-3 gap-2 mt-3">
+          <RankBadge pct={data.percentiles?.purchases} label="Shopper" />
+          <RankBadge pct={data.percentiles?.tags_given} label="Credit-Giver" />
+          {data.percentiles?.verifications_received > 0 && (
+            <RankBadge pct={data.percentiles?.verifications_received} label="Inspirer" />
+          )}
+        </div>
       </div>
 
       <div className="px-4 -mt-6 space-y-4">
@@ -89,16 +164,62 @@ export default function Wrapped() {
           <p className="text-white/85 text-sm">{data.style_personality?.blurb}</p>
         </div>
 
-        {/* Spend */}
+        {/* Style DNA donut */}
+        {donutData.length > 0 && (
+          <div className="rounded-3xl bg-gradient-to-br from-rose-600 to-fuchsia-700 text-white p-6 shadow-lg">
+            <p className="text-xs uppercase tracking-widest text-white/70 mb-4">Your Style DNA</p>
+            <DonutChart data={donutData} />
+          </div>
+        )}
+
+        {/* Style drift — real cosine-distance computation, not copywriting */}
+        {drift && (
+          <div className="rounded-3xl bg-gradient-to-br from-cyan-600 to-blue-700 text-white p-6 shadow-lg">
+            <p className="text-xs uppercase tracking-widest text-white/70 mb-2">Your style, then vs now</p>
+            <p className="text-3xl font-extrabold mb-1">{drift.label}</p>
+            <p className="text-white/85 text-sm mb-3">
+              Your taste shifted <span className="font-bold">{drift.drift_pct}%</span> in vector space this year.
+            </p>
+            {drift.changed_lane && (
+              <div className="flex items-center gap-2 text-sm bg-white/10 rounded-xl px-3 py-2 w-fit">
+                <span className="capitalize text-white/70">{CATEGORY_LABEL[drift.from_category] || drift.from_category}</span>
+                <span>→</span>
+                <span className="capitalize font-semibold">{CATEGORY_LABEL[drift.to_category] || drift.to_category}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Spend + most active month */}
         <div className="rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white p-6 shadow-lg">
           <p className="text-xs uppercase tracking-widest text-white/70 mb-1">You invested in your look</p>
           <p className="text-4xl font-extrabold">₹{data.total_spend?.toLocaleString("en-IN")}</p>
           {memberSince && (
             <p className="text-white/80 text-sm mt-1">Styling with us since {memberSince}</p>
           )}
+          {activeMonth && (
+            <p className="text-white/80 text-sm mt-1">
+              Your busiest month: <span className="font-semibold">{activeMonth.label}</span> ({activeMonth.activity_count} moves)
+            </p>
+          )}
         </div>
 
-        {/* Category breakdown */}
+        {/* Influence rank — PageRank over the GLOBAL tag graph */}
+        {influence && influence.score > 0 && (
+          <div className="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-6 shadow-lg">
+            <p className="text-xs uppercase tracking-widest text-white/70 mb-2">Your Influence Rank</p>
+            <p className="text-4xl font-extrabold mb-1">
+              #{influence.rank}
+              <span className="text-lg font-medium text-white/80"> of {influence.out_of}</span>
+            </p>
+            <p className="text-white/85 text-sm">
+              Top {Math.max(1, 100 - influence.percentile)}% network-wide — this counts not just how many people
+              you inspired, but how influential the people inspiring <span className="italic">you</span> are, too.
+            </p>
+          </div>
+        )}
+
+        {/* Category breakdown bars (kept alongside donut for at-a-glance detail) */}
         {data.top_categories?.length > 0 && (
           <div className="rounded-3xl bg-myntra-dark text-white p-6 shadow-lg">
             <p className="text-xs uppercase tracking-widest text-white/60 mb-3">What you shopped most</p>
@@ -111,8 +232,8 @@ export default function Wrapped() {
                   </div>
                   <div className="h-2 rounded-full bg-white/15">
                     <div
-                      className="h-2 rounded-full bg-myntra-pink"
-                      style={{ width: `${(c.cnt / maxCat) * 100}%` }}
+                      className="h-2 rounded-full"
+                      style={{ width: `${c.pct}%`, background: c.color }}
                     />
                   </div>
                 </div>
@@ -148,7 +269,8 @@ export default function Wrapped() {
         <div className="rounded-3xl border border-gray-100 p-5 shadow-sm">
           <p className="text-sm font-semibold mb-1">Your Style Circle</p>
           <p className="text-xs text-myntra-gray mb-3">
-            How your fashion identity connects to the people who inspire you.
+            How your fashion identity connects to the people who inspire you. Each node also carries
+            a real network influence score (PageRank), which is what powers your Influence Rank above.
           </p>
           <StyleCircleGraph nodes={data.style_circle_nodes} edges={data.style_circle_edges} />
           <div className="flex items-center gap-4 mt-3 text-xs text-myntra-gray">
@@ -167,26 +289,71 @@ export default function Wrapped() {
           </div>
         </div>
 
-        {/* Share */}
-        {!shared ? (
-          <div className="border-t pt-4">
-            <label className="flex items-center gap-2 text-sm mb-2">
-              <input type="checkbox" checked={shareOptIn} onChange={(e) => setShareOptIn(e.target.checked)} />
-              I want to share my Wrapped card publicly
-            </label>
-            <button
-              disabled={!shareOptIn}
-              onClick={() => setShared(true)}
-              className="w-full bg-myntra-dark text-white font-semibold py-3 rounded-xl disabled:opacity-40"
-            >
-              Share Wrapped
-            </button>
-          </div>
-        ) : (
-          <p className="text-sm text-green-700 bg-green-50 rounded-lg p-3">
-            Shared! Others can now screenshot your card — closing the loop back to Shop Anything.
+        {/* Shareable card — a purpose-built condensed summary, not a
+            screenshot of the whole scrolling page. This is what actually
+            gets rendered to PNG and pushed to the native share sheet. */}
+        <div
+          ref={cardRef}
+          className="rounded-3xl bg-gradient-to-br from-fuchsia-600 via-myntra-pink to-orange-400 text-white p-6"
+        >
+          <p className="text-xs uppercase tracking-[0.3em] text-white/80 mb-2">Myntra Wrapped · 2026</p>
+          <p className="text-2xl font-extrabold mb-1">
+            {data.name ? `${data.name}'s` : "My"} Style Personality
           </p>
-        )}
+          <p className="text-3xl font-extrabold mb-1">{data.style_personality?.title}</p>
+          <p className="text-white/85 text-sm mb-4">{data.style_personality?.blurb}</p>
+          {donutData.length > 0 && <DonutChart data={donutData} />}
+          <div className="grid grid-cols-2 gap-3 mt-4">
+            <StatTile value={data.purchases_count} label="Buys" />
+            <StatTile value={data.unique_creators_tagged} label="Creators tagged" />
+          </div>
+          {data.most_tagged_creators?.length > 0 && (
+            <div className="mt-4">
+              <p className="text-white/70 text-[11px] uppercase tracking-widest mb-1.5">
+                My muses
+              </p>
+              <p className="text-white/95 text-sm font-semibold leading-snug">
+                {data.most_tagged_creators
+                  .slice(0, 3)
+                  .map((c) => `@${c.creator_handle}`)
+                  .join("  ·  ")}
+              </p>
+            </div>
+          )}
+          {influence && influence.score > 0 && (
+            <p className="text-white/90 text-sm mt-4">
+              Top {Math.max(1, 100 - influence.percentile)}% Influence Rank network-wide
+            </p>
+          )}
+          <p className="text-white/60 text-[10px] mt-4 tracking-wide">shoppable-anything.app</p>
+        </div>
+
+        {/* Share */}
+        <div className="border-t pt-4">
+          <button
+            disabled={shareStatus === "rendering"}
+            onClick={handleShare}
+            className="w-full bg-myntra-dark text-white font-semibold py-3 rounded-xl disabled:opacity-40"
+          >
+            {shareStatus === "rendering" ? "Preparing your card…" : "Share Wrapped"}
+          </button>
+          {shareStatus === "shared" && (
+            <p className="text-sm text-green-700 bg-green-50 rounded-lg p-3 mt-2">
+              Shared! Anyone who sees it can screenshot and share it back into Shop Anything.
+            </p>
+          )}
+          {shareStatus === "downloaded" && (
+            <p className="text-sm text-myntra-gray bg-gray-50 rounded-lg p-3 mt-2">
+              Saved as an image — native sharing isn't supported on this browser, so attach it
+              manually to Instagram/WhatsApp.
+            </p>
+          )}
+          {shareStatus === "error" && (
+            <p className="text-sm text-red-700 bg-red-50 rounded-lg p-3 mt-2">
+              Something went wrong generating the image. Try again.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

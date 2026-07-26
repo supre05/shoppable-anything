@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from db import init_db
 from seed_data import seed_if_empty
-from routers import products, search, tags, purchase, creator, wrapped, users, otp
+from routers import products, search, tags, purchase, creator, wrapped, users, otp, recommendations
 
 app = FastAPI(title="Shoppable Anything API")
 
@@ -48,3 +48,4 @@ app.include_router(creator.router)
 app.include_router(wrapped.router)
 app.include_router(users.router)
 app.include_router(otp.router)
+app.include_router(recommendations.router)

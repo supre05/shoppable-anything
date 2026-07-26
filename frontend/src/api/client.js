@@ -84,4 +84,8 @@ export const api = {
 
   // --- wrapped ---
   getWrapped: (userId) => fetch(`${BASE_URL}/wrapped/${userId}`).then(handle),
+
+  // --- recommendations (PageRank over the tag graph) ---
+  getRecommendations: (userId, limit = 10) =>
+    fetch(`${BASE_URL}/recommendations/${userId}?limit=${limit}`).then(handle),
 };

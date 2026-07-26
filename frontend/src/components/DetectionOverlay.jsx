@@ -1,11 +1,13 @@
 /**
- * Renders the zero-shot item-type labels returned by POST /search
- * ("detected: top, bag") as chips over the uploaded screenshot.
+ * Renders the garment labels returned by POST /search
+ * ("detected: top, bag") as chips below the uploaded screenshot.
  *
- * Simplification vs. spec: true bounding-box regions require a real
- * object detector; here CLIP zero-shot classification labels the whole
- * image, so chips are shown as a strip below the image rather than
- * positioned boxes on top of specific regions.
+ * Labels now come from real OWL-ViT bounding-box detection on the backend
+ * (see backend/detection.py) — each label corresponds to an actual cropped
+ * region of the photo that was searched independently, not a whole-image
+ * guess. Chips are still rendered as a strip rather than positioned boxes
+ * on top of the image; wiring in the real box coordinates client-side is a
+ * possible follow-up but not required for correctness.
  */
 export default function DetectionOverlay({ imageSrc, detections }) {
   return (

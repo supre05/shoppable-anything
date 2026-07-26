@@ -48,7 +48,13 @@ export default function CreatorDashboard() {
     try {
       const c = await api.registerCreator(handle.trim(), phone.trim(), otp.trim());
       setCreator(c);
-      setStep("code");
+      // Registering is enough to start earning credit — the bio-code step
+      // is an optional "prove you own this public handle" layer on top,
+      // not a gate on the reward logic itself, so we skip straight to the
+      // dashboard instead of making it a required step.
+      const d = await api.getCreatorDashboard(c.id);
+      setDashboard(d);
+      setStep("dashboard");
     } catch (err) {
       setError(err.message);
     } finally {

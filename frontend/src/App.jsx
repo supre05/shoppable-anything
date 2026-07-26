@@ -21,8 +21,9 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-myntra-dark pb-16">
       <header className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="text-lg font-bold text-myntra-pink tracking-tight">
-          Shoppable Anything
+        <Link to="/" className="flex items-center gap-2">
+          <span className="text-xl font-black italic text-myntra-pink tracking-tight">Myntra</span>
+          <span className="text-xs text-myntra-gray border-l border-gray-200 pl-2">Shoppable Anything</span>
         </Link>
         <nav className="flex items-center gap-4 text-sm text-myntra-gray">
           <Link to="/shop-anything" className="font-semibold text-myntra-pink">

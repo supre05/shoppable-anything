@@ -3,6 +3,8 @@
   "short_name": "ShopAny",
   "description": "Screenshot any fashion photo, shop it instantly, credit who inspired it.",
   "start_url": "/",
+  "scope": "/",
+  "id": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#FF3F6C",

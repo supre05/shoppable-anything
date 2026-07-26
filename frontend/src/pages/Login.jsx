@@ -55,6 +55,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-myntra-pink to-pink-500 text-white flex flex-col justify-center px-6">
       <div className="max-w-sm w-full mx-auto">
+        <p className="text-2xl font-black italic tracking-tight mb-3">Myntra</p>
         <h1 className="text-3xl font-extrabold tracking-tight mb-1">Shoppable Anything</h1>
         <p className="text-white/80 mb-8">Screenshot any outfit. Shop it instantly.</p>
 
